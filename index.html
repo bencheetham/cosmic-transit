@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic Daily & Birth Chart Vault</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #070a12;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .he-date {
+      color: #38bdf8;
+      font-size: 0.9rem;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      width: 100%;
+      max-width: 800px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #94a3b8;
+      margin: 28px 0 14px 0;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #1e293b;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .grid-planets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .planet-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .planet-name {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .planet-symbol {
+      font-size: 2.2rem;
+      margin: 4px 0;
+    }
+
+    .planet-sign {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      width: fit-content;
+      margin-bottom: 10px;
+    }
+
+    .sun-tag { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .moon-tag { background: rgba(192, 132, 252, 0.15); color: #c084fc; }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .sub-info {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .info-box {
+      background: #070a12;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-top: auto;
+    }
+
+    /* Birth Chart Form Styling */
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      background: #070a12;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button.delete-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      margin-top: 12px;
+    }
+
+    .chart-display {
+      display: none;
+    }
+
+    .chart-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
+
+    .chart-row:last-child { border-bottom: none; }
+    .chart-label { color: #94a3b8; }
+    .chart-val { font-weight: 700; color: #38bdf8; }
+
+    footer {
+      margin-top: 40px;
+      color: #475569;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cosmic Daily Dashboard</h1>
+    <div id="heDate" class="he-date">---</div>
+  </header>
+
+  <!-- TODAY'S SUN & MOON -->
+  <div class="section-title">Today's Luminaries</div>
+  <main class="grid-2">
+    <article class="card">
+      <span class="tag sun-tag">Sun Season</span>
+      <h2 id="sunName" class="card-title">---</h2>
+      <div id="sunDates" class="sub-info">---</div>
+      <div class="info-box" id="sunEnergy">---</div>
+    </article>
+
+    <article class="card">
+      <span class="tag moon-tag">Lunar Transit</span>
+      <h2 id="moonName" class="card-title">---</h2>
+      <div id="moonSubInfo" class="sub-info">---</div>
+      <div class="info-box" id="moonVibe">---</div>
+    </article>
+  </main>
+
+  <!-- ALL PLANETARY TRANSITS -->
+  <div class="section-title">Planetary Positions</div>
+  <div id="planetaryGrid" class="grid-planets"></div>
+
+  <!-- SAVED BIRTH CHART VAULT -->
+  <div class="section-title">My Birth Chart Vault</div>
+  <div style="width: 100%; max-width: 800px;">
+    
+    <!-- Form View -->
+    <div id="chartFormCard" class="card">
+      <form id="chartForm">
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="userName" placeholder="e.g. Alex Smith" required>
+          </div>
+          <div class="form-group">
+            <label>Birth Date</label>
+            <input type="date" id="birthDate" required>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div class="form-group">
+            <label>Birth Time</label>
+            <input type="time" id="birthTime">
+          </div>
+          <div class="form-group">
+            <label>Birth Location</label>
+            <input type="text" id="birthLocation" placeholder="e.g. London, UK">
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 0;">
+          <div class="form-group">
+            <label>Sun Sign</label>
+            <select id="userSunSign"></select>
+          </div>
+          <div class="form-group">
+            <label>Moon Sign</label>
+            <select id="userMoonSign"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Rising Sign (Ascendant)</label>
+          <select id="userRisingSign"></select>
+        </div>
+
+        <button type="submit">Save My Birth Chart</button>
+      </form>
+    </div>
+
+    <!-- Saved Chart View -->
+    <div id="chartDisplayCard" class="card chart-display">
+      <h2 id="displayName" style="color:#f8fafc; margin-bottom: 12px;">---</h2>
+      <div class="chart-row"><span class="chart-label">Born On</span><span id="displayDate" class="chart-val">---</span></div>
+      <div class="chart-row"><span class="chart-label">Birth Location</span><span id="displayLocation" class="chart-val">---</span></div>
+      <div class="chart-row"><span class="chart-label">Sun Sign</span><span id="displaySun" class="chart-val">---</span></div>
+      <div class="chart-row"><span class="chart-label">Moon Sign</span><span id="displayMoon" class="chart-val">---</span></div>
+      <div class="chart-row"><span class="chart-label">Rising Sign</span><span id="displayRising" class="chart-val">---</span></div>
+      
+      <button class="delete-btn" onclick="clearBirthChart()">Edit / Reset Chart</button>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Holocene Calendar (HE) • Client-Side Storage & Calculations</p>
+  </footer>
+
+  <script>
+    const signsList = [
+      { name: "Aries", symbol: "♈" },
+      { name: "Taurus", symbol: "♉" },
+      { name: "Gemini", symbol: "♊" },
+      { name: "Cancer", symbol: "♋" },
+      { name: "Leo", symbol: "♌" },
+      { name: "Virgo", symbol: "♍" },
+      { name: "Libra", symbol: "♎" },
+      { name: "Scorpio", symbol: "♏" },
+      { name: "Sagittarius", symbol: "♐" },
+      { name: "Capricorn", symbol: "♑" },
+      { name: "Aquarius", symbol: "♒" },
+      { name: "Pisces", symbol: "♓" }
+    ];
+
+    // Populate dropdowns
+    function populateDropdowns() {
+      const selects = [document.getElementById('userSunSign'), document.getElementById('userMoonSign'), document.getElementById('userRisingSign')];
+      selects.forEach(select => {
+        select.innerHTML = signsList.map(s => `<option value="${s.name} ${s.symbol}">${s.symbol} ${s.name}</option>`).join('');
+      });
+    }
+
+    function initApp() {
+      const now = new Date();
+
+      // 1. Holocene Era (HE) Year Format (Year + 10,000)
+      const yearHE = (now.getFullYear() + 10000).toLocaleString('en-US');
+      const formattedDate = `${now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}, ${yearHE} HE`;
+      document.getElementById('heDate').textContent = formattedDate;
+
+      // 2. Astronomical Math for Transits
+      const jd = (now.getTime() / 86400000) + 2440587.5;
+      const d = jd - 2451545.0; // Days from J2000.0
+      const rad = Math.PI / 180;
+
+      // Sun Ecliptic Longitude
+      let sunL = (280.466 + 0.98564736 * d) % 360;
+      if (sunL < 0) sunL += 360;
+
+      // Moon Math
+      let moonL = (218.316 + 13.176396 * d) % 360;
+      let M = (134.963 + 13.064993 * d) % 360;
+      let D = (297.850 + 12.190749 * d) % 360;
+      let moonLambda = moonL + 6.289 * Math.sin(M * rad) + 1.274 * Math.sin((2 * D - M) * rad);
+      moonLambda = (moonLambda % 360 + 360) % 360;
+
+      // Luminaries Card Update
+      const currentSunSign = signsList[Math.floor(sunL / 30)];
+      document.getElementById('sunName').textContent = `${currentSunSign.symbol} ${currentSunSign.name}`;
+      document.getElementById('sunDates').textContent = "Current Solar Season";
+      document.getElementById('sunEnergy').textContent = `The Sun in ${currentSunSign.name} highlights energy, self-expression, and core purpose aligned with ${currentSunSign.name}.`;
+
+      const currentMoonSign = signsList[Math.floor(moonLambda / 30)];
+      const phaseAngle = (D % 360 + 360) % 360;
+      const illumPct = Math.round((1 - Math.cos(phaseAngle * rad)) / 2 * 100);
+      document.getElementById('moonName').textContent = `${currentMoonSign.symbol} ${currentMoonSign.name}`;
+      document.getElementById('moonSubInfo').textContent = `${illumPct}% Illuminated • Transiting Sign`;
+      document.getElementById('moonVibe').textContent = `The Moon in ${currentMoonSign.name} guides emotional focus and intuitive vibes for the day.`;
+
+      // 3. All Planets Positions (Geocentric Approximations)
+      const planetsData = [
+        { name: "Sun", symbol: "☀️", deg: sunL },
+        { name: "Moon", symbol: "🌙", deg: moonLambda },
+        { name: "Mercury", symbol: "☿", deg: (sunL + 18 * Math.sin(d * 0.08 * rad)) % 360 },
+        { name: "Venus", symbol: "♀", deg: (sunL + 38 * Math.sin(d * 0.03 * rad)) % 360 },
+        { name: "Mars", symbol: "♂", deg: (355.43 + 0.52403 * d) % 360 },
+        { name: "Jupiter", symbol: "♃", deg: (34.35 + 0.08308 * d) % 360 },
+        { name: "Saturn", symbol: "♄", deg: (50.08 + 0.03346 * d) % 360 },
+        { name: "Uranus", symbol: "♅", deg: (314.05 + 0.01173 * d) % 360 },
+        { name: "Neptune", symbol: "♆", deg: (304.35 + 0.00598 * d) % 360 },
+        { name: "Pluto", symbol: "♇", deg: (238.96 + 0.00397 * d) % 360 }
+      ];
+
+      const gridEl = document.getElementById('planetaryGrid');
+      gridEl.innerHTML = planetsData.map(p => {
+        const pDeg = (p.deg % 360 + 360) % 360;
+        const pSign = signsList[Math.floor(pDeg / 30)];
+        return `
+          <div class="planet-card">
+            <div class="planet-name">${p.name}</div>
+            <div class="planet-symbol">${p.symbol}</div>
+            <div class="planet-sign">${pSign.symbol} ${pSign.name}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. Load Saved Birth Chart
+      populateDropdowns();
+      loadBirthChart();
+    }
+
+    // Storage Management
+    document.getElementById('chartForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const chartData = {
+        name: document.getElementById('userName').value,
+        date: document.getElementById('birthDate').value,
+        time: document.getElementById('birthTime').value || "Not specified",
+        location: document.getElementById('birthLocation').value || "Not specified",
+        sun: document.getElementById('userSunSign').value,
+        moon: document.getElementById('userMoonSign').value,
+        rising: document.getElementById('userRisingSign').value
+      };
+      localStorage.setItem('myBirthChart', JSON.stringify(chartData));
+      loadBirthChart();
+    });
+
+    function loadBirthChart() {
+      const saved = localStorage.getItem('myBirthChart');
+      if (saved) {
+        const data = JSON.parse(saved);
+        document.getElementById('displayName').textContent = `${data.name}'s Birth Chart`;
+        document.getElementById('displayDate').textContent = `${data.date} (${data.time})`;
+        document.getElementById('displayLocation').textContent = data.location;
+        document.getElementById('displaySun').textContent = data.sun;
+        document.getElementById('displayMoon').textContent = data.moon;
+        document.getElementById('displayRising').textContent = data.rising;
+
+        document.getElementById('chartFormCard').style.display = 'none';
+        document.getElementById('chartDisplayCard').style.display = 'flex';
+      } else {
+        document.getElementById('chartFormCard').style.display = 'flex';
+        document.getElementById('chartDisplayCard').style.display = 'none';
+      }
+    }
+
+    function clearBirthChart() {
+      localStorage.removeItem('myBirthChart');
+      loadBirthChart();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
