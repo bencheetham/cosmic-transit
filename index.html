@@ -32,9 +32,12 @@
       padding: 24px 16px;
     }
 
+    /* FIXED HEADER AT THE TOP */
     header {
       text-align: center;
       margin-bottom: 20px;
+      width: 100%;
+      max-width: 800px;
     }
 
     .app-icon-img {
@@ -64,64 +67,77 @@
       font-weight: 700;
     }
 
-    .section-title {
+    /* 4-TAB NAVIGATION BAR */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       width: 100%;
       max-width: 800px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      margin-bottom: 20px;
+      background: #0f172a;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
       color: #94a3b8;
-      margin: 24px 0 12px 0;
+      padding: 10px 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
       text-transform: uppercase;
-      letter-spacing: 1.2px;
+      letter-spacing: 0.5px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
     }
 
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: #1e293b;
+    .tab-btn .tab-icon {
+      font-size: 1.2rem;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      max-width: 800px;
+    .tab-btn.active {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #f8fafc;
+      border: 1px solid #6366f1;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+    }
+
+    /* TAB CONTENT WRAPPERS */
+    .tab-content {
+      display: none;
       width: 100%;
-    }
-
-    .grid-planets {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
       max-width: 800px;
-      width: 100%;
     }
 
-    @media (min-width: 600px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+    .tab-content.active {
+      display: block;
     }
 
+    /* CARD STYLING */
     .card {
       background: #0f172a;
       border: 1px solid #1e293b;
       border-radius: 16px;
-      padding: 20px;
+      padding: 24px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       display: flex;
       flex-direction: column;
-      position: relative;
+      width: 100%;
     }
 
     .event-card {
       background: linear-gradient(135deg, #1e1b4b, #0f172a);
       border: 1px solid #4338ca;
       border-radius: 16px;
-      padding: 16px 20px;
-      max-width: 800px;
+      padding: 18px 20px;
       width: 100%;
       margin-bottom: 12px;
     }
@@ -157,6 +173,13 @@
       font-size: 0.85rem;
       color: #cbd5e1;
       line-height: 1.4;
+    }
+
+    .grid-planets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      width: 100%;
     }
 
     .planet-card {
@@ -211,14 +234,14 @@
       padding: 3px 10px;
       border-radius: 20px;
       width: fit-content;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .sun-tag { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .moon-tag { background: rgba(192, 132, 252, 0.15); color: #c084fc; }
 
     .card-title {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: #f8fafc;
     }
@@ -226,18 +249,22 @@
     .sub-info {
       font-size: 0.85rem;
       color: #94a3b8;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .moon-visual-container {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin: 8px 0 16px 0;
+      margin: 12px 0 20px 0;
+      background: #070a12;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
     }
 
     .moon-phase-title {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #c084fc;
       text-transform: uppercase;
@@ -248,11 +275,10 @@
       background: #070a12;
       border: 1px solid #1e293b;
       border-radius: 10px;
-      padding: 12px;
-      font-size: 0.85rem;
+      padding: 14px;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      line-height: 1.4;
-      margin-top: auto;
+      line-height: 1.5;
     }
 
     footer {
@@ -265,47 +291,71 @@
 </head>
 <body>
 
+  <!-- ALWAYS VISIBLE HEADER -->
   <header>
     <img src="./icon.png?v=3" alt="Olivia's Orbital Icon" class="app-icon-img" onerror="this.src='https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f311.png'">
     <h1>Olivia's Orbital</h1>
     <div id="heDate" class="he-date">---</div>
   </header>
 
-  <!-- CELESTIAL EVENTS & ECLIPSES FEED -->
-  <div class="section-title">Celestial Phenomena & Alerts</div>
-  <div id="eventsFeed" style="width: 100%; max-width: 800px;"></div>
+  <!-- 4 NAVIGATION TABS -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('tab-sun')">
+      <span class="tab-icon">☀️</span>
+      <span>Sun</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab-moon')">
+      <span class="tab-icon">🌙</span>
+      <span>Moon</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab-planets')">
+      <span class="tab-icon">🪐</span>
+      <span>Planets</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('tab-events')">
+      <span class="tab-icon">✨</span>
+      <span>Events</span>
+    </button>
+  </nav>
 
-  <!-- TODAY'S LUMINARIES -->
-  <div class="section-title">Today's Luminaries</div>
-  <main class="grid-2">
+  <!-- TAB 1: SUN SIGN -->
+  <div id="tab-sun" class="tab-content active">
     <article class="card">
       <span class="tag sun-tag">Sun Season</span>
       <h2 id="sunName" class="card-title">---</h2>
       <div id="sunDates" class="sub-info">---</div>
       <div class="info-box" id="sunEnergy">---</div>
     </article>
+  </div>
 
+  <!-- TAB 2: MOON PHASE + SIGN -->
+  <div id="tab-moon" class="tab-content">
     <article class="card">
       <span class="tag moon-tag">Lunar Transit</span>
       <h2 id="moonName" class="card-title">---</h2>
       <div id="moonSubInfo" class="sub-info">---</div>
       
-      <!-- DYNAMIC MOON ILLUMINATION GRAPHIC -->
       <div class="moon-visual-container">
         <div id="moonGraphic"></div>
         <div>
           <div id="moonPhaseName" class="moon-phase-title">---</div>
-          <div id="moonPhasePct" style="font-size: 0.85rem; color: #f8fafc; font-weight: 700;">---</div>
+          <div id="moonPhasePct" style="font-size: 0.9rem; color: #f8fafc; font-weight: 700; margin-top: 2px;">---</div>
         </div>
       </div>
 
       <div class="info-box" id="moonVibe">---</div>
     </article>
-  </main>
+  </div>
 
-  <!-- ALL PLANETARY TRANSITS WITH IMPLICATIONS -->
-  <div class="section-title">Planetary Positions & Implications</div>
-  <div id="planetaryGrid" class="grid-planets"></div>
+  <!-- TAB 3: PLANETS INFO -->
+  <div id="tab-planets" class="tab-content">
+    <div id="planetaryGrid" class="grid-planets"></div>
+  </div>
+
+  <!-- TAB 4: CELESTIAL PHENOMENA -->
+  <div id="tab-events" class="tab-content">
+    <div id="eventsFeed"></div>
+  </div>
 
   <footer>
     <p>Holocene Era Calendar (HE) • Automated Celestial Tracking</p>
@@ -352,6 +402,18 @@
       { name: "Geminid Meteor Shower Peak", date: "2026-12-13", sign: "Cosmic", desc: "Bright multi-colored meteor shower reaching peak activity." },
       { name: "December Solstice", date: "2026-12-21", sign: "Capricorn", desc: "Solar solstice marking maximum planetary axial tilt orientation." }
     ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
 
     function renderMoonSVG(phaseAngle) {
       const phi = (phaseAngle % 360 + 360) % 360;
@@ -480,7 +542,7 @@
         return;
       }
 
-      feedContainer.innerHTML = sortedEvents.slice(0, 3).map(ev => {
+      feedContainer.innerHTML = sortedEvents.slice(0, 5).map(ev => {
         const isActive = ev.diffDays <= 0 && ev.diffDays >= -1;
         const badgeClass = isActive ? "badge-active" : "badge-upcoming";
         const badgeText = isActive ? "ACTIVE TODAY" : `In ${ev.diffDays} Days`;
