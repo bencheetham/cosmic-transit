@@ -6,9 +6,6 @@
   <title>Olivia's Orbital</title>
 
   <!-- HOME SCREEN APP ICON & PWA META TAGS -->
-  <link rel="icon" type="image/png" href="./icon.png?v=5">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=5">
-  <link rel="shortcut icon" href="./icon.png?v=5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -40,14 +37,12 @@
       max-width: 800px;
     }
 
-    .app-icon-img {
+    .app-icon-svg {
       width: 84px;
       height: 84px;
       border-radius: 20px;
       margin-bottom: 8px;
       box-shadow: 0 0 24px rgba(192, 132, 252, 0.4);
-      object-fit: cover;
-      border: 1px solid rgba(192, 132, 252, 0.3);
     }
 
     h1 {
@@ -63,8 +58,8 @@
       color: #38bdf8;
       font-size: 0.85rem;
       margin-top: 4px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      text-transform: capitalize;
+      letter-spacing: 1px;
       font-weight: 700;
     }
 
@@ -345,9 +340,24 @@
 </head>
 <body>
 
-  <!-- ALWAYS VISIBLE HEADER WITH FIXED ASTROLOGICAL ARTWORK ICON -->
+  <!-- ALWAYS VISIBLE HEADER WITH INLINE SVG ASTROLOGICAL ARTWORK ICON -->
   <header>
-    <img src="./icon.png?v=5" alt="Olivia's Orbital App Icon" class="app-icon-img">
+    <svg class="app-icon-svg" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b" />
+          <stop offset="50%" stop-color="#c084fc" />
+          <stop offset="100%" stop-color="#38bdf8" />
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" rx="22" fill="#0f172a" stroke="rgba(192, 132, 252, 0.4)" stroke-width="2"/>
+      <circle cx="50" cy="50" r="32" stroke="url(#iconGrad)" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+      <circle cx="50" cy="50" r="12" fill="url(#iconGrad)"/>
+      <path d="M 50 18 A 32 32 0 0 0 82 50 A 26 26 0 0 1 50 18 Z" fill="#fef08a" opacity="0.85"/>
+      <circle cx="28" cy="28" r="2" fill="#ffffff"/>
+      <circle cx="74" cy="72" r="1.5" fill="#ffffff"/>
+      <circle cx="24" cy="70" r="1.2" fill="#ffffff"/>
+    </svg>
     <h1>Olivia's Orbital</h1>
     <div id="heDate" class="he-date">---</div>
   </header>
@@ -540,11 +550,11 @@
       const phi = (phaseAngle % 360 + 360) % 360;
       const rad = phi * Math.PI / 180;
       
-      let phaseName = "New Moon";
+      let phaseName = "New";
       if (phi >= 22.5 && phi < 67.5) phaseName = "Waxing Crescent";
       else if (phi >= 67.5 && phi < 112.5) phaseName = "First Quarter";
       else if (phi >= 112.5 && phi < 157.5) phaseName = "Waxing Gibbous";
-      else if (phi >= 157.5 && phi < 202.5) phaseName = "Full Moon";
+      else if (phi >= 157.5 && phi < 202.5) phaseName = "Full";
       else if (phi >= 202.5 && phi < 247.5) phaseName = "Waning Gibbous";
       else if (phi >= 247.5 && phi < 292.5) phaseName = "Last Quarter";
       else if (phi >= 292.5 && phi < 337.5) phaseName = "Waning Crescent";
@@ -565,19 +575,4 @@
 
       const svg = `
         <svg width="70" height="70" viewBox="0 0 70 70" style="filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.35));">
-          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-          <circle cx="26" cy="25" r="3.5" fill="#0f172a" opacity="0.6"/>
-          <circle cx="42" cy="44" r="5" fill="#0f172a" opacity="0.5"/>
-          <circle cx="24" cy="45" r="2.5" fill="#0f172a" opacity="0.4"/>
-          ${svgLightPath}
-        </svg>
-      `;
-
-      return { phaseName, svg };
-    }
-
-    /* NATAL CALCULATIONS & SVG WHEEL GENERATOR */
-    function computePlanetaryPositions(targetDate) {
-      const jd = (targetDate.getTime() / 86400000) + 2440587.5;
-      const d = jd - 2451545.0;
-      const rad = Math.P
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1e293b" stroke="#334
