@@ -6,9 +6,9 @@
   <title>Olivia's Orbital</title>
 
   <!-- HOME SCREEN APP ICON & PWA META TAGS -->
-  <link rel="icon" type="image/png" href="./icon.png?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4">
-  <link rel="shortcut icon" href="./icon.png?v=4">
+  <link rel="icon" type="image/png" href="./icon.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=5">
+  <link rel="shortcut icon" href="./icon.png?v=5">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,7 +32,7 @@
       padding: 24px 16px;
     }
 
-    /* PERMANENT TOP HEADER WITH CUSTOM LOGO */
+    /* PERMANENT TOP HEADER */
     header {
       text-align: center;
       margin-bottom: 20px;
@@ -68,11 +68,11 @@
       font-weight: 700;
     }
 
-    /* 4-TAB NAVIGATION BAR */
+    /* 5-TAB NAVIGATION BAR */
     .tab-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       width: 100%;
       max-width: 800px;
       margin-bottom: 20px;
@@ -86,22 +86,22 @@
       background: transparent;
       border: none;
       color: #94a3b8;
-      padding: 10px 4px;
-      font-size: 0.78rem;
+      padding: 8px 2px;
+      font-size: 0.7rem;
       font-weight: 700;
       border-radius: 10px;
       cursor: pointer;
       transition: all 0.2s ease;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .tab-btn .tab-icon {
-      font-size: 1.2rem;
+      font-size: 1.1rem;
     }
 
     .tab-btn.active {
@@ -157,24 +157,9 @@
     .badge-active { background: #ef4444; color: #ffffff; }
     .badge-upcoming { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
 
-    .event-name {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .event-date {
-      font-size: 0.8rem;
-      color: #c084fc;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .event-desc {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
+    .event-name { font-size: 1.1rem; font-weight: 800; color: #f8fafc; }
+    .event-date { font-size: 0.8rem; color: #c084fc; margin-bottom: 6px; font-weight: 600; }
+    .event-desc { font-size: 0.85rem; color: #cbd5e1; line-height: 1.4; }
 
     .grid-planets {
       display: grid;
@@ -194,25 +179,9 @@
       text-align: center;
     }
 
-    .planet-name {
-      font-size: 0.75rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 700;
-    }
-
-    .planet-symbol {
-      font-size: 2rem;
-      margin: 2px 0;
-    }
-
-    .planet-sign {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 8px;
-    }
+    .planet-name { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .planet-symbol { font-size: 2rem; margin: 2px 0; }
+    .planet-sign { font-size: 0.95rem; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
 
     .planet-implication {
       background: #070a12;
@@ -240,20 +209,11 @@
 
     .sun-tag { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .moon-tag { background: rgba(192, 132, 252, 0.15); color: #c084fc; }
+    .chart-tag { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
 
-    .card-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #f8fafc;
-    }
+    .card-title { font-size: 1.6rem; font-weight: 800; color: #f8fafc; }
+    .sub-info { font-size: 0.85rem; color: #94a3b8; margin-bottom: 16px; }
 
-    .sub-info {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      margin-bottom: 16px;
-    }
-
-    /* DAILY MOON ILLUMINATION BOX INSIDE MOON TAB */
     .moon-visual-container {
       display: flex;
       align-items: center;
@@ -265,13 +225,7 @@
       border: 1px solid #1e293b;
     }
 
-    .moon-phase-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #c084fc;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+    .moon-phase-title { font-size: 0.9rem; font-weight: 800; color: #c084fc; text-transform: uppercase; letter-spacing: 1px; }
 
     .info-box {
       background: #070a12;
@@ -281,6 +235,104 @@
       font-size: 0.9rem;
       color: #cbd5e1;
       line-height: 1.5;
+    }
+
+    /* BIRTH CHART STYLING & FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 500px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full-width { grid-column: span 2; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .form-control {
+      background: #070a12;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #c084fc;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #c084fc, #6366f1);
+      border: none;
+      color: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(192, 132, 252, 0.3);
+      transition: transform 0.1s ease;
+    }
+
+    .btn-submit:active { transform: scale(0.98); }
+
+    .big-three-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .big-three-box {
+      background: #070a12;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .big-three-label {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .big-three-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-top: 4px;
+    }
+
+    .chart-wheel-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      background: #070a12;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid #1e293b;
     }
 
     footer {
@@ -295,12 +347,12 @@
 
   <!-- ALWAYS VISIBLE HEADER WITH FIXED ASTROLOGICAL ARTWORK ICON -->
   <header>
-    <img src="./icon.png?v=4" alt="Olivia's Orbital App Icon" class="app-icon-img">
+    <img src="./icon.png?v=5" alt="Olivia's Orbital App Icon" class="app-icon-img">
     <h1>Olivia's Orbital</h1>
     <div id="heDate" class="he-date">---</div>
   </header>
 
-  <!-- 4 NAVIGATION TABS -->
+  <!-- 5 NAVIGATION TABS -->
   <nav class="tab-nav">
     <button class="tab-btn active" onclick="switchTab(event, 'tab-sun')">
       <span class="tab-icon">☀️</span>
@@ -317,6 +369,10 @@
     <button class="tab-btn" onclick="switchTab(event, 'tab-events')">
       <span class="tab-icon">✨</span>
       <span>Events</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab(event, 'tab-chart')">
+      <span class="tab-icon">📜</span>
+      <span>Chart</span>
     </button>
   </nav>
 
@@ -337,7 +393,6 @@
       <h2 id="moonName" class="card-title">---</h2>
       <div id="moonSubInfo" class="sub-info">---</div>
       
-      <!-- DAILY MOON ILLUMINATION GRAPHIC & PHASE DATA -->
       <div class="moon-visual-container">
         <div id="moonGraphic"></div>
         <div>
@@ -358,6 +413,73 @@
   <!-- TAB 4: CELESTIAL PHENOMENA -->
   <div id="tab-events" class="tab-content">
     <div id="eventsFeed"></div>
+  </div>
+
+  <!-- TAB 5: PERSONAL BIRTH CHART GENERATOR -->
+  <div id="tab-chart" class="tab-content">
+    <article class="card">
+      <span class="tag chart-tag">Natal Calculation</span>
+      <h2 class="card-title" id="chartProfileTitle">Generate Birth Chart</h2>
+      <div class="sub-info">Enter exact birth details to plot your wheel chart & houses</div>
+
+      <form id="chartForm" onsubmit="generateAndSaveChart(event)" class="form-grid">
+        <div class="form-group full-width">
+          <label>Name / Profile</label>
+          <input type="text" id="birthName" class="form-control" placeholder="Olivia" required>
+        </div>
+        <div class="form-group">
+          <label>Birth Date</label>
+          <input type="date" id="birthDate" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Birth Time</label>
+          <input type="time" id="birthTime" class="form-control" value="12:00" required>
+        </div>
+        <div class="form-group full-width">
+          <label>Birth City / Timezone Shift</label>
+          <select id="birthTz" class="form-control">
+            <option value="0">UTC / GMT (London, Western Europe)</option>
+            <option value="-5">EST / UTC-5 (New York, Miami, Toronto)</option>
+            <option value="-6">CST / UTC-6 (Chicago, Dallas, Mexico City)</option>
+            <option value="-8">PST / UTC-8 (Los Angeles, Vancouver)</option>
+            <option value="1">CET / UTC+1 (Paris, Berlin, Rome)</option>
+            <option value="2">EET / UTC+2 (Athens, Cairo, Johannesburg)</option>
+            <option value="8">AWST / UTC+8 (Singapore, Perth, Beijing)</option>
+            <option value="10">AEST / UTC+10 (Sydney, Melbourne)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit full-width">Calculate & Save Birth Chart</button>
+      </form>
+
+      <!-- RESULTS SECTION -->
+      <div id="chartResults" style="display: none;">
+        <div class="big-three-container">
+          <div class="big-three-box">
+            <div class="big-three-label">☀️ Sun Sign</div>
+            <div id="b3Sun" class="big-three-val">---</div>
+          </div>
+          <div class="big-three-box">
+            <div class="big-three-label">🌙 Moon Sign</div>
+            <div id="b3Moon" class="big-three-val">---</div>
+          </div>
+          <div class="big-three-box">
+            <div class="big-three-label">🌅 Ascendant</div>
+            <div id="b3Asc" class="big-three-val">---</div>
+          </div>
+        </div>
+
+        <!-- GRAPHICAL SVG CHART WHEEL -->
+        <div class="chart-wheel-box">
+          <div id="svgWheelContainer"></div>
+        </div>
+
+        <!-- PLANET & HOUSE BREAKDOWN TABLE -->
+        <div class="info-box">
+          <div style="font-size:0.85rem; font-weight:800; color:#c084fc; margin-bottom:8px; text-transform:uppercase;">Planetary Placements & Whole Sign Houses</div>
+          <div id="natalPlacementsList" style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem;"></div>
+        </div>
+      </div>
+    </article>
   </div>
 
   <footer>
@@ -407,12 +529,8 @@
     ];
 
     function switchTab(e, tabId) {
-      document.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.remove('active');
-      });
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
       e.currentTarget.classList.add('active');
@@ -431,8 +549,7 @@
       else if (phi >= 247.5 && phi < 292.5) phaseName = "Last Quarter";
       else if (phi >= 292.5 && phi < 337.5) phaseName = "Waning Crescent";
 
-      const r = 28;
-      const cx = 35, cy = 35;
+      const r = 28, cx = 35, cy = 35;
       const cosP = Math.cos(rad);
       const rx = Math.abs(r * cosP);
       
@@ -459,109 +576,8 @@
       return { phaseName, svg };
     }
 
-    function initApp() {
-      const now = new Date();
-
-      const yearHE = (now.getFullYear() + 10000).toLocaleString('en-US');
-      const formattedDate = `${now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}, ${yearHE} HE`;
-      document.getElementById('heDate').textContent = formattedDate;
-
-      const jd = (now.getTime() / 86400000) + 2440587.5;
+    /* NATAL CALCULATIONS & SVG WHEEL GENERATOR */
+    function computePlanetaryPositions(targetDate) {
+      const jd = (targetDate.getTime() / 86400000) + 2440587.5;
       const d = jd - 2451545.0;
-      const rad = Math.PI / 180;
-
-      let sunL = (280.466 + 0.98564736 * d) % 360;
-      if (sunL < 0) sunL += 360;
-
-      let moonL = (218.316 + 13.176396 * d) % 360;
-      let M = (134.963 + 13.064993 * d) % 360;
-      let D = (297.850 + 12.190749 * d) % 360;
-      let moonLambda = moonL + 6.289 * Math.sin(M * rad) + 1.274 * Math.sin((2 * D - M) * rad);
-      moonLambda = (moonLambda % 360 + 360) % 360;
-
-      const currentSunSign = signsList[Math.floor(sunL / 30)];
-      document.getElementById('sunName').textContent = `${currentSunSign.symbol} ${currentSunSign.name}`;
-      document.getElementById('sunDates').textContent = "Current Solar Season";
-      document.getElementById('sunEnergy').textContent = `The Sun in ${currentSunSign.name} illuminates vitality, purpose, and creative drive through ${currentSunSign.energy}`;
-
-      const currentMoonSign = signsList[Math.floor(moonLambda / 30)];
-      const phaseAngle = (D % 360 + 360) % 360;
-      const illumPct = Math.round((1 - Math.cos(phaseAngle * rad)) / 2 * 100);
-      
-      const moonRender = renderMoonSVG(phaseAngle);
-      document.getElementById('moonGraphic').innerHTML = moonRender.svg;
-      document.getElementById('moonPhaseName').textContent = moonRender.phaseName;
-      document.getElementById('moonPhasePct').textContent = `${illumPct}% Illumination`;
-
-      document.getElementById('moonName').textContent = `${currentMoonSign.symbol} ${currentMoonSign.name}`;
-      document.getElementById('moonSubInfo').textContent = `Transiting Sign • ${currentMoonSign.name}`;
-      document.getElementById('moonVibe').textContent = `The Moon in ${currentMoonSign.name} guides emotional energy with ${currentMoonSign.energy}`;
-
-      const planetsData = [
-        { name: "Sun", symbol: "☀️", deg: sunL },
-        { name: "Moon", symbol: "🌙", deg: moonLambda },
-        { name: "Mercury", symbol: "☿", deg: (sunL + 18 * Math.sin(d * 0.08 * rad)) % 360 },
-        { name: "Venus", symbol: "♀", deg: (sunL + 38 * Math.sin(d * 0.03 * rad)) % 360 },
-        { name: "Mars", symbol: "♂", deg: (355.43 + 0.52403 * d) % 360 },
-        { name: "Jupiter", symbol: "♃", deg: (34.35 + 0.08308 * d) % 360 },
-        { name: "Saturn", symbol: "♄", deg: (50.08 + 0.03346 * d) % 360 },
-        { name: "Uranus", symbol: "♅", deg: (314.05 + 0.01173 * d) % 360 },
-        { name: "Neptune", symbol: "♆", deg: (304.35 + 0.00598 * d) % 360 },
-        { name: "Pluto", symbol: "♇", deg: (238.96 + 0.00397 * d) % 360 }
-      ];
-
-      const gridEl = document.getElementById('planetaryGrid');
-      gridEl.innerHTML = planetsData.map(p => {
-        const pDeg = (p.deg % 360 + 360) % 360;
-        const pSign = signsList[Math.floor(pDeg / 30)];
-        const archetypeText = planetArchetypes[p.name] || "Influences life themes through";
-        const implicationSentence = `${archetypeText} ${pSign.energy}`;
-
-        return `
-          <div class="planet-card">
-            <div class="planet-name">${p.name}</div>
-            <div class="planet-symbol">${p.symbol}</div>
-            <div class="planet-sign">${pSign.symbol} ${pSign.name}</div>
-            <div class="planet-implication">${implicationSentence}</div>
-          </div>
-        `;
-      }).join('');
-
-      renderEventsFeed(now);
-    }
-
-    function renderEventsFeed(today) {
-      const feedContainer = document.getElementById('eventsFeed');
-
-      const sortedEvents = cosmicEventsData.map(ev => {
-        const evDate = new Date(ev.date);
-        const diffTime = evDate - today;
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        return { ...ev, diffDays, evDate };
-      }).filter(ev => ev.diffDays >= -1).sort((a, b) => a.diffDays - b.diffDays);
-
-      if (sortedEvents.length === 0) {
-        feedContainer.innerHTML = `<div class="card" style="text-align:center; color:#94a3b8;">No immediate celestial alerts registered.</div>`;
-        return;
-      }
-
-      feedContainer.innerHTML = sortedEvents.slice(0, 5).map(ev => {
-        const isActive = ev.diffDays <= 0 && ev.diffDays >= -1;
-        const badgeClass = isActive ? "badge-active" : "badge-upcoming";
-        const badgeText = isActive ? "ACTIVE TODAY" : `In ${ev.diffDays} Days`;
-        
-        return `
-          <div class="event-card">
-            <span class="event-badge ${badgeClass}">${badgeText}</span>
-            <div class="event-name">${ev.name} (${ev.sign})</div>
-            <div class="event-date">${ev.evDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>
-            <div class="event-desc">${ev.desc}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    initApp();
-  </script>
-</body>
-</html>
+      const rad = Math.P
