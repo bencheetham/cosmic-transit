@@ -6,9 +6,9 @@
   <title>Olivia's Orbital</title>
 
   <!-- HOME SCREEN APP ICON & PWA META TAGS -->
-  <link rel="icon" type="image/png" href="./icon.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=3">
-  <link rel="shortcut icon" href="./icon.png?v=3">
+  <link rel="icon" type="image/png" href="./icon.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4">
+  <link rel="shortcut icon" href="./icon.png?v=4">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,7 +32,7 @@
       padding: 24px 16px;
     }
 
-    /* FIXED HEADER AT THE TOP */
+    /* PERMANENT TOP HEADER WITH CUSTOM LOGO */
     header {
       text-align: center;
       margin-bottom: 20px;
@@ -41,12 +41,13 @@
     }
 
     .app-icon-img {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
       margin-bottom: 8px;
-      box-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+      box-shadow: 0 0 24px rgba(192, 132, 252, 0.4);
       object-fit: cover;
+      border: 1px solid rgba(192, 132, 252, 0.3);
     }
 
     h1 {
@@ -110,7 +111,7 @@
       box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
     }
 
-    /* TAB CONTENT WRAPPERS */
+    /* TAB CONTENT PANELS */
     .tab-content {
       display: none;
       width: 100%;
@@ -252,19 +253,20 @@
       margin-bottom: 16px;
     }
 
+    /* DAILY MOON ILLUMINATION BOX INSIDE MOON TAB */
     .moon-visual-container {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       margin: 12px 0 20px 0;
       background: #070a12;
-      padding: 14px;
-      border-radius: 12px;
+      padding: 16px;
+      border-radius: 14px;
       border: 1px solid #1e293b;
     }
 
     .moon-phase-title {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #c084fc;
       text-transform: uppercase;
@@ -291,28 +293,28 @@
 </head>
 <body>
 
-  <!-- ALWAYS VISIBLE HEADER -->
+  <!-- ALWAYS VISIBLE HEADER WITH FIXED ASTROLOGICAL ARTWORK ICON -->
   <header>
-    <img src="./icon.png?v=3" alt="Olivia's Orbital Icon" class="app-icon-img" onerror="this.src='https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f311.png'">
+    <img src="./icon.png?v=4" alt="Olivia's Orbital App Icon" class="app-icon-img">
     <h1>Olivia's Orbital</h1>
     <div id="heDate" class="he-date">---</div>
   </header>
 
   <!-- 4 NAVIGATION TABS -->
   <nav class="tab-nav">
-    <button class="tab-btn active" onclick="switchTab('tab-sun')">
+    <button class="tab-btn active" onclick="switchTab(event, 'tab-sun')">
       <span class="tab-icon">☀️</span>
       <span>Sun</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('tab-moon')">
+    <button class="tab-btn" onclick="switchTab(event, 'tab-moon')">
       <span class="tab-icon">🌙</span>
       <span>Moon</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('tab-planets')">
+    <button class="tab-btn" onclick="switchTab(event, 'tab-planets')">
       <span class="tab-icon">🪐</span>
       <span>Planets</span>
     </button>
-    <button class="tab-btn" onclick="switchTab('tab-events')">
+    <button class="tab-btn" onclick="switchTab(event, 'tab-events')">
       <span class="tab-icon">✨</span>
       <span>Events</span>
     </button>
@@ -328,18 +330,19 @@
     </article>
   </div>
 
-  <!-- TAB 2: MOON PHASE + SIGN -->
+  <!-- TAB 2: MOON PHASE + ZODIAC SIGN + DYNAMIC ILLUMINATION -->
   <div id="tab-moon" class="tab-content">
     <article class="card">
       <span class="tag moon-tag">Lunar Transit</span>
       <h2 id="moonName" class="card-title">---</h2>
       <div id="moonSubInfo" class="sub-info">---</div>
       
+      <!-- DAILY MOON ILLUMINATION GRAPHIC & PHASE DATA -->
       <div class="moon-visual-container">
         <div id="moonGraphic"></div>
         <div>
           <div id="moonPhaseName" class="moon-phase-title">---</div>
-          <div id="moonPhasePct" style="font-size: 0.9rem; color: #f8fafc; font-weight: 700; margin-top: 2px;">---</div>
+          <div id="moonPhasePct" style="font-size: 0.95rem; color: #f8fafc; font-weight: 700; margin-top: 2px;">---</div>
         </div>
       </div>
 
@@ -403,7 +406,7 @@
       { name: "December Solstice", date: "2026-12-21", sign: "Capricorn", desc: "Solar solstice marking maximum planetary axial tilt orientation." }
     ];
 
-    function switchTab(tabId) {
+    function switchTab(e, tabId) {
       document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.remove('active');
       });
@@ -412,7 +415,7 @@
       });
 
       document.getElementById(tabId).classList.add('active');
-      event.currentTarget.classList.add('active');
+      e.currentTarget.classList.add('active');
     }
 
     function renderMoonSVG(phaseAngle) {
