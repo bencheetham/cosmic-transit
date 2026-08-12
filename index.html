@@ -93,6 +93,12 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn * {
+      pointer-events: none;
     }
 
     .tab-btn .tab-icon {
@@ -340,7 +346,7 @@
 </head>
 <body>
 
-  <!-- ALWAYS VISIBLE HEADER WITH INLINE SVG ASTROLOGICAL ARTWORK ICON -->
+  <!-- HEADER WITH VECTOR ASTROLOGICAL ARTWORK ICON -->
   <header>
     <svg class="app-icon-svg" viewBox="0 0 100 100">
       <defs>
@@ -364,23 +370,23 @@
 
   <!-- 5 NAVIGATION TABS -->
   <nav class="tab-nav">
-    <button class="tab-btn active" onclick="switchTab(event, 'tab-sun')">
+    <button class="tab-btn active" data-tab="tab-sun">
       <span class="tab-icon">☀️</span>
       <span>Sun</span>
     </button>
-    <button class="tab-btn" onclick="switchTab(event, 'tab-moon')">
+    <button class="tab-btn" data-tab="tab-moon">
       <span class="tab-icon">🌙</span>
       <span>Moon</span>
     </button>
-    <button class="tab-btn" onclick="switchTab(event, 'tab-planets')">
+    <button class="tab-btn" data-tab="tab-planets">
       <span class="tab-icon">🪐</span>
       <span>Planets</span>
     </button>
-    <button class="tab-btn" onclick="switchTab(event, 'tab-events')">
+    <button class="tab-btn" data-tab="tab-events">
       <span class="tab-icon">✨</span>
       <span>Events</span>
     </button>
-    <button class="tab-btn" onclick="switchTab(event, 'tab-chart')">
+    <button class="tab-btn" data-tab="tab-chart">
       <span class="tab-icon">📜</span>
       <span>Chart</span>
     </button>
@@ -396,7 +402,7 @@
     </article>
   </div>
 
-  <!-- TAB 2: MOON PHASE + ZODIAC SIGN + DYNAMIC ILLUMINATION -->
+  <!-- TAB 2: MOON PHASE + ZODIAC SIGN -->
   <div id="tab-moon" class="tab-content">
     <article class="card">
       <span class="tag moon-tag">Lunar Transit</span>
@@ -420,19 +426,19 @@
     <div id="planetaryGrid" class="grid-planets"></div>
   </div>
 
-  <!-- TAB 4: CELESTIAL PHENOMENA -->
+  <!-- TAB 4: CELESTIAL EVENTS -->
   <div id="tab-events" class="tab-content">
     <div id="eventsFeed"></div>
   </div>
 
-  <!-- TAB 5: PERSONAL BIRTH CHART GENERATOR -->
+  <!-- TAB 5: PERSONAL BIRTH CHART -->
   <div id="tab-chart" class="tab-content">
     <article class="card">
       <span class="tag chart-tag">Natal Calculation</span>
       <h2 class="card-title" id="chartProfileTitle">Generate Birth Chart</h2>
       <div class="sub-info">Enter exact birth details to plot your wheel chart & houses</div>
 
-      <form id="chartForm" onsubmit="generateAndSaveChart(event)" class="form-grid">
+      <form id="chartForm" class="form-grid">
         <div class="form-group full-width">
           <label>Name / Profile</label>
           <input type="text" id="birthName" class="form-control" placeholder="Olivia" required>
@@ -478,12 +484,10 @@
           </div>
         </div>
 
-        <!-- GRAPHICAL SVG CHART WHEEL -->
         <div class="chart-wheel-box">
           <div id="svgWheelContainer"></div>
         </div>
 
-        <!-- PLANET & HOUSE BREAKDOWN TABLE -->
         <div class="info-box">
           <div style="font-size:0.85rem; font-weight:800; color:#c084fc; margin-bottom:8px; text-transform:uppercase;">Planetary Placements & Whole Sign Houses</div>
           <div id="natalPlacementsList" style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem;"></div>
@@ -543,20 +547,21 @@
       return signsList[idx];
     }
 
-    function switchTab(e, tabId) {
-      if (e && e.preventDefault) e.preventDefault();
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    function setupTabListeners() {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('data-tab');
 
-      const targetTab = document.getElementById(tabId);
-      if (targetTab) targetTab.classList.add('active');
+          document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+          document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
 
-      if (e && e.currentTarget) {
-        e.currentTarget.classList.add('active');
-      } else if (e && e.target) {
-        const btn = e.target.closest('.tab-btn');
-        if (btn) btn.classList.add('active');
-      }
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.classList.add('active');
+          this.classList.add('active');
+        });
+      });
     }
 
     function renderMoonSVG(phaseAngle) {
@@ -581,3 +586,6 @@
         const sweep1 = (phi <= 180) ? 1 : 0;
         const sweep2 = (cosP >= 0) ? 0 : 1;
         const d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweep1} ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweep2} ${cx} ${cy - r}`;
+        svgLightPath = `<path d="${d}" fill="#fef08a" />`;
+      } else if (phi >= 178 && phi <= 182) {
+        svgLightPath = `<circle
