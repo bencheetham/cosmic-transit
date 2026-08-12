@@ -6,8 +6,9 @@
   <title>Olivia's Orbital</title>
 
   <!-- HOME SCREEN APP ICON & PWA META TAGS -->
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="./icon.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2">
+  <link rel="shortcut icon" href="./icon.png?v=2">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -93,8 +94,8 @@
 
     .grid-planets {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
       max-width: 800px;
       width: 100%;
     }
@@ -160,8 +161,11 @@
     .planet-card {
       background: #0f172a;
       border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
@@ -174,14 +178,28 @@
     }
 
     .planet-symbol {
-      font-size: 2.2rem;
-      margin: 4px 0;
+      font-size: 2rem;
+      margin: 2px 0;
     }
 
     .planet-sign {
       font-size: 0.95rem;
       font-weight: 700;
       color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .planet-implication {
+      background: #070a12;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+      width: 100%;
+      text-align: left;
+      margin-top: auto;
     }
 
     .tag {
@@ -259,8 +277,8 @@
     </article>
   </main>
 
-  <!-- ALL PLANETARY TRANSITS -->
-  <div class="section-title">Planetary Positions</div>
+  <!-- ALL PLANETARY TRANSITS WITH IMPLICATIONS -->
+  <div class="section-title">Planetary Positions & Implications</div>
   <div id="planetaryGrid" class="grid-planets"></div>
 
   <footer>
@@ -269,19 +287,32 @@
 
   <script>
     const signsList = [
-      { name: "Aries", symbol: "♈" },
-      { name: "Taurus", symbol: "♉" },
-      { name: "Gemini", symbol: "♊" },
-      { name: "Cancer", symbol: "♋" },
-      { name: "Leo", symbol: "♌" },
-      { name: "Virgo", symbol: "♍" },
-      { name: "Libra", symbol: "♎" },
-      { name: "Scorpio", symbol: "♏" },
-      { name: "Sagittarius", symbol: "♐" },
-      { name: "Capricorn", symbol: "♑" },
-      { name: "Aquarius", symbol: "♒" },
-      { name: "Pisces", symbol: "♓" }
+      { name: "Aries", symbol: "♈", energy: "bold initiative, direct action, and high drive." },
+      { name: "Taurus", symbol: "♉", energy: "grounded stability, patience, and tangible focus." },
+      { name: "Gemini", symbol: "♊", energy: "curiosity, fast-paced thinking, and adaptability." },
+      { name: "Cancer", symbol: "♋", energy: "emotional depth, protective care, and strong intuition." },
+      { name: "Leo", symbol: "♌", energy: "creative self-expression, confidence, and warmth." },
+      { name: "Virgo", symbol: "♍", energy: "practical refinement, analysis, and problem solving." },
+      { name: "Libra", symbol: "♎", energy: "harmony, diplomatic balance, and relationship focus." },
+      { name: "Scorpio", symbol: "♏", energy: "intensity, deep transformation, and keen instinct." },
+      { name: "Sagittarius", symbol: "♐", energy: "expansive optimism, big perspectives, and freedom." },
+      { name: "Capricorn", symbol: "♑", energy: "disciplined strategy, long-term goals, and structure." },
+      { name: "Aquarius", symbol: "♒", energy: "innovative vision, detachment, and unique ideas." },
+      { name: "Pisces", symbol: "♓", energy: "fluid imagination, empathy, and spiritual flow." }
     ];
+
+    const planetArchetypes = {
+      Sun: "Radiates vitality and shapes core identity around",
+      Moon: "Influences mood, instincts, and immediate reactions with",
+      Mercury: "Directs mental focus, logic, and communication through",
+      Venus: "Shapes relationship dynamics, desires, and values toward",
+      Mars: "Fuels passion, ambition, and physical energy via",
+      Jupiter: "Magnifies luck, personal expansion, and wisdom through",
+      Saturn: "Demands accountability, structure, and patience in",
+      Uranus: "Sparks sudden breakthroughs and unconventional shifts through",
+      Neptune: "Heightens spiritual sensitivity, dreams, and intuition via",
+      Pluto: "Drives deep psychological renewal and power dynamics with"
+    };
 
     // Major Celestial Phenomena Database for 12,026 HE (2026)
     const cosmicEventsData = [
@@ -325,16 +356,16 @@
       const currentSunSign = signsList[Math.floor(sunL / 30)];
       document.getElementById('sunName').textContent = `${currentSunSign.symbol} ${currentSunSign.name}`;
       document.getElementById('sunDates').textContent = "Current Solar Season";
-      document.getElementById('sunEnergy').textContent = `The Sun in ${currentSunSign.name} illuminates vitality, purpose, and creative drive.`;
+      document.getElementById('sunEnergy').textContent = `The Sun in ${currentSunSign.name} illuminates vitality, purpose, and creative drive through ${currentSunSign.energy}`;
 
       const currentMoonSign = signsList[Math.floor(moonLambda / 30)];
       const phaseAngle = (D % 360 + 360) % 360;
       const illumPct = Math.round((1 - Math.cos(phaseAngle * rad)) / 2 * 100);
       document.getElementById('moonName').textContent = `${currentMoonSign.symbol} ${currentMoonSign.name}`;
       document.getElementById('moonSubInfo').textContent = `${illumPct}% Illuminated • Transiting Sign`;
-      document.getElementById('moonVibe').textContent = `The Moon in ${currentMoonSign.name} dictates intuitive flow and emotional responses.`;
+      document.getElementById('moonVibe').textContent = `The Moon in ${currentMoonSign.name} guides emotional energy with ${currentMoonSign.energy}`;
 
-      // 3. All Planets Positions (Geocentric Approximations)
+      // 3. All Planets Positions with Implication Synthesis
       const planetsData = [
         { name: "Sun", symbol: "☀️", deg: sunL },
         { name: "Moon", symbol: "🌙", deg: moonLambda },
@@ -352,11 +383,15 @@
       gridEl.innerHTML = planetsData.map(p => {
         const pDeg = (p.deg % 360 + 360) % 360;
         const pSign = signsList[Math.floor(pDeg / 30)];
+        const archetypeText = planetArchetypes[p.name] || "Influences life themes through";
+        const implicationSentence = `${archetypeText} ${pSign.energy}`;
+
         return `
           <div class="planet-card">
             <div class="planet-name">${p.name}</div>
             <div class="planet-symbol">${p.symbol}</div>
             <div class="planet-sign">${pSign.symbol} ${pSign.name}</div>
+            <div class="planet-implication">${implicationSentence}</div>
           </div>
         `;
       }).join('');
@@ -368,7 +403,6 @@
     function renderEventsFeed(today) {
       const feedContainer = document.getElementById('eventsFeed');
 
-      // Sort events by proximity to today
       const sortedEvents = cosmicEventsData.map(ev => {
         const evDate = new Date(ev.date);
         const diffTime = evDate - today;
@@ -381,7 +415,6 @@
         return;
       }
 
-      // Render top 3 upcoming or active events
       feedContainer.innerHTML = sortedEvents.slice(0, 3).map(ev => {
         const isActive = ev.diffDays <= 0 && ev.diffDays >= -1;
         const badgeClass = isActive ? "badge-active" : "badge-upcoming";
