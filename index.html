@@ -6,9 +6,9 @@
   <title>Olivia's Orbital</title>
 
   <!-- HOME SCREEN APP ICON & PWA META TAGS -->
-  <link rel="icon" type="image/png" href="./icon.png?v=2">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=2">
-  <link rel="shortcut icon" href="./icon.png?v=2">
+  <link rel="icon" type="image/png" href="./icon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=3">
+  <link rel="shortcut icon" href="./icon.png?v=3">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -43,6 +43,7 @@
       border-radius: 16px;
       margin-bottom: 8px;
       box-shadow: 0 0 20px rgba(192, 132, 252, 0.3);
+      object-fit: cover;
     }
 
     h1 {
@@ -228,6 +229,21 @@
       margin-bottom: 12px;
     }
 
+    .moon-visual-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 8px 0 16px 0;
+    }
+
+    .moon-phase-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #c084fc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
     .info-box {
       background: #070a12;
       border: 1px solid #1e293b;
@@ -250,7 +266,7 @@
 <body>
 
   <header>
-    <img src="icon.png" alt="Olivia's Orbital Icon" class="app-icon-img" onerror="this.style.display='none'">
+    <img src="./icon.png?v=3" alt="Olivia's Orbital Icon" class="app-icon-img" onerror="this.src='https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f311.png'">
     <h1>Olivia's Orbital</h1>
     <div id="heDate" class="he-date">---</div>
   </header>
@@ -273,6 +289,16 @@
       <span class="tag moon-tag">Lunar Transit</span>
       <h2 id="moonName" class="card-title">---</h2>
       <div id="moonSubInfo" class="sub-info">---</div>
+      
+      <!-- DYNAMIC MOON ILLUMINATION GRAPHIC -->
+      <div class="moon-visual-container">
+        <div id="moonGraphic"></div>
+        <div>
+          <div id="moonPhaseName" class="moon-phase-title">---</div>
+          <div id="moonPhasePct" style="font-size: 0.85rem; color: #f8fafc; font-weight: 700;">---</div>
+        </div>
+      </div>
+
       <div class="info-box" id="moonVibe">---</div>
     </article>
   </main>
@@ -314,7 +340,6 @@
       Pluto: "Drives deep psychological renewal and power dynamics with"
     };
 
-    // Major Celestial Phenomena Database for 12,026 HE (2026)
     const cosmicEventsData = [
       { name: "Annular Solar Eclipse", date: "2026-02-17", sign: "Aquarius", desc: "Solar alignment creates a ring of fire around the Moon in Aquarius." },
       { name: "Total Lunar Eclipse", date: "2026-03-03", sign: "Virgo", desc: "A Blood Moon eclipse fully obscuring the lunar surface in Virgo." },
@@ -328,31 +353,67 @@
       { name: "December Solstice", date: "2026-12-21", sign: "Capricorn", desc: "Solar solstice marking maximum planetary axial tilt orientation." }
     ];
 
+    function renderMoonSVG(phaseAngle) {
+      const phi = (phaseAngle % 360 + 360) % 360;
+      const rad = phi * Math.PI / 180;
+      
+      let phaseName = "New Moon";
+      if (phi >= 22.5 && phi < 67.5) phaseName = "Waxing Crescent";
+      else if (phi >= 67.5 && phi < 112.5) phaseName = "First Quarter";
+      else if (phi >= 112.5 && phi < 157.5) phaseName = "Waxing Gibbous";
+      else if (phi >= 157.5 && phi < 202.5) phaseName = "Full Moon";
+      else if (phi >= 202.5 && phi < 247.5) phaseName = "Waning Gibbous";
+      else if (phi >= 247.5 && phi < 292.5) phaseName = "Last Quarter";
+      else if (phi >= 292.5 && phi < 337.5) phaseName = "Waning Crescent";
+
+      const r = 28;
+      const cx = 35, cy = 35;
+      const cosP = Math.cos(rad);
+      const rx = Math.abs(r * cosP);
+      
+      let svgLightPath = "";
+      if (phi > 2 && phi < 358) {
+        const sweep1 = (phi <= 180) ? 1 : 0;
+        const sweep2 = (cosP >= 0) ? 0 : 1;
+        const d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweep1} ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweep2} ${cx} ${cy - r}`;
+        svgLightPath = `<path d="${d}" fill="#fef08a" />`;
+      } else if (phi >= 178 && phi <= 182) {
+        svgLightPath = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef08a"/>`;
+      }
+
+      const svg = `
+        <svg width="70" height="70" viewBox="0 0 70 70" style="filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.35));">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+          <circle cx="26" cy="25" r="3.5" fill="#0f172a" opacity="0.6"/>
+          <circle cx="42" cy="44" r="5" fill="#0f172a" opacity="0.5"/>
+          <circle cx="24" cy="45" r="2.5" fill="#0f172a" opacity="0.4"/>
+          ${svgLightPath}
+        </svg>
+      `;
+
+      return { phaseName, svg };
+    }
+
     function initApp() {
       const now = new Date();
 
-      // 1. Holocene Era (HE) Year Format (Year + 10,000)
       const yearHE = (now.getFullYear() + 10000).toLocaleString('en-US');
       const formattedDate = `${now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}, ${yearHE} HE`;
       document.getElementById('heDate').textContent = formattedDate;
 
-      // 2. Astronomical Math for Transits
       const jd = (now.getTime() / 86400000) + 2440587.5;
-      const d = jd - 2451545.0; // Days from J2000.0
+      const d = jd - 2451545.0;
       const rad = Math.PI / 180;
 
-      // Sun Ecliptic Longitude
       let sunL = (280.466 + 0.98564736 * d) % 360;
       if (sunL < 0) sunL += 360;
 
-      // Moon Math
       let moonL = (218.316 + 13.176396 * d) % 360;
       let M = (134.963 + 13.064993 * d) % 360;
       let D = (297.850 + 12.190749 * d) % 360;
       let moonLambda = moonL + 6.289 * Math.sin(M * rad) + 1.274 * Math.sin((2 * D - M) * rad);
       moonLambda = (moonLambda % 360 + 360) % 360;
 
-      // Luminaries Card Update
       const currentSunSign = signsList[Math.floor(sunL / 30)];
       document.getElementById('sunName').textContent = `${currentSunSign.symbol} ${currentSunSign.name}`;
       document.getElementById('sunDates').textContent = "Current Solar Season";
@@ -361,11 +422,16 @@
       const currentMoonSign = signsList[Math.floor(moonLambda / 30)];
       const phaseAngle = (D % 360 + 360) % 360;
       const illumPct = Math.round((1 - Math.cos(phaseAngle * rad)) / 2 * 100);
+      
+      const moonRender = renderMoonSVG(phaseAngle);
+      document.getElementById('moonGraphic').innerHTML = moonRender.svg;
+      document.getElementById('moonPhaseName').textContent = moonRender.phaseName;
+      document.getElementById('moonPhasePct').textContent = `${illumPct}% Illumination`;
+
       document.getElementById('moonName').textContent = `${currentMoonSign.symbol} ${currentMoonSign.name}`;
-      document.getElementById('moonSubInfo').textContent = `${illumPct}% Illuminated • Transiting Sign`;
+      document.getElementById('moonSubInfo').textContent = `Transiting Sign • ${currentMoonSign.name}`;
       document.getElementById('moonVibe').textContent = `The Moon in ${currentMoonSign.name} guides emotional energy with ${currentMoonSign.energy}`;
 
-      // 3. All Planets Positions with Implication Synthesis
       const planetsData = [
         { name: "Sun", symbol: "☀️", deg: sunL },
         { name: "Moon", symbol: "🌙", deg: moonLambda },
@@ -396,7 +462,6 @@
         `;
       }).join('');
 
-      // 4. Populate Live Events Feed
       renderEventsFeed(now);
     }
 
