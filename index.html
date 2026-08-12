@@ -538,12 +538,25 @@
       { name: "December Solstice", date: "2026-12-21", sign: "Capricorn", desc: "Solar solstice marking maximum planetary axial tilt orientation." }
     ];
 
+    function getZodiacSign(deg) {
+      const idx = ((Math.floor(deg / 30) % 12) + 12) % 12;
+      return signsList[idx];
+    }
+
     function switchTab(e, tabId) {
+      if (e && e.preventDefault) e.preventDefault();
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
 
-      document.getElementById(tabId).classList.add('active');
-      e.currentTarget.classList.add('active');
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+
+      if (e && e.currentTarget) {
+        e.currentTarget.classList.add('active');
+      } else if (e && e.target) {
+        const btn = e.target.closest('.tab-btn');
+        if (btn) btn.classList.add('active');
+      }
     }
 
     function renderMoonSVG(phaseAngle) {
@@ -568,11 +581,3 @@
         const sweep1 = (phi <= 180) ? 1 : 0;
         const sweep2 = (cosP >= 0) ? 0 : 1;
         const d = `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${sweep1} ${cx} ${cy + r} A ${rx} ${r} 0 0 ${sweep2} ${cx} ${cy - r}`;
-        svgLightPath = `<path d="${d}" fill="#fef08a" />`;
-      } else if (phi >= 178 && phi <= 182) {
-        svgLightPath = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef08a"/>`;
-      }
-
-      const svg = `
-        <svg width="70" height="70" viewBox="0 0 70 70" style="filter: drop-shadow(0 0 6px rgba(254, 240, 138, 0.35));">
-          <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1e293b" stroke="#334
